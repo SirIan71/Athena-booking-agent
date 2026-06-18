@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER - Premium Hotel Booking & Concierge</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Embeddable Widget Stylesheet -->
+    <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">AETHER<span>.</span></a>
+            <div class="nav-links">
+                <a href="#destinations" class="active">Destinations</a>
+                <a href="#features">Experience</a>
+                <a href="/dashboard.html" class="dashboard-btn" id="dashboard-nav-link"><i class="fa-solid fa-solar-panel"></i> Staff Dashboard</a>
+            </div>
+            <button class="btn-primary" onclick="window.bookingWidget.openChat()">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> AI-Powered Concierge & Stay Planner</div>
+            <h1>Journey Into <br><span class="gradient-text">Unparalleled Luxury</span></h1>
+            <p>Discover handpicked global resorts, customize your stay preference in real-time, and get automatic luxury room upgrades powered by our AI Booking Agent.</p>
+            <div class="search-bar">
+                <div class="search-input">
+                    <i class="fa-solid fa-map-pin"></i>
+                    <div>
+                        <label>Where to?</label>
+                        <input type="text" id="search-destination" placeholder="Maldives, New York, France...">
+                    </div>
+                </div>
+                <div class="search-input">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <div>
+                        <label>Dates</label>
+                        <input type="text" placeholder="Select dates..." onfocus="(this.type='date')" onblur="(this.type='text')">
+                    </div>
+                </div>
+                <button class="btn-search" onclick="searchDestinations()"><i class="fa-solid fa-magnifying-glass"></i> Explore</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hotels Section -->
+    <section id="destinations" class="destinations-section">
+        <div class="section-header">
+            <div>
+                <span class="sub-title">Curated Selection</span>
+                <h2>Featured Stays</h2>
+            </div>
+            <p>Explore our exclusive collection of luxury resorts and premium boutique hotels, integrated with live automated upgrades and calendar synchronization.</p>
+        </div>
+        
+        <div class="hotels-grid" id="hotels-container">
+            <!-- Dynamically populated -->
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <p>Loading luxury properties...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Features Section -->
+    <section id="features" class="features-section">
+        <div class="features-container">
+            <div class="features-info">
+                <span class="sub-title">Why AETHER</span>
+                <h2>Next-Gen Stay Booking</h2>
+                <p>We've combined premium hospitality with intelligent automation to craft a booking experience that adapts to your needs.</p>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+                    <div>
+                        <h3>Real-time Room Upgrades</h3>
+                        <p>Our agent constantly monitors availability and automatically bumps eligible bookings to premium rooms for free.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div>
+                        <h3>Automated Calendar Sync</h3>
+                        <p>Upon confirmation, look for a standard calendar invitation in your inbox syncing hotel address and details.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <h3>Secured Transactions</h3>
+                        <p>Integrated with secure payment gateway APIs using modern end-to-end tokenization logic.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div>
+                        <h3>Human-in-the-Loop Backup</h3>
+                        <p>If you have a complex request (group rates, custom requests), our AI hands over instantly to our 24/7 concierge staff.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="features-showcase">
+                <div class="showcase-card">
+                    <div class="showcase-badge"><i class="fa-solid fa-robot"></i> Live AI Session</div>
+                    <div class="mini-chat">
+                        <div class="mini-message user">"I need to cancel my booking BK-8822."</div>
+                        <div class="mini-message bot">"⚠️ Booking BK-8822 has been cancelled. Your full refund of $450.00 is on its way, and your calendar invite has been removed."</div>
+                        <div class="mini-message user">"Wait, can I book a room at Grand Horizon instead?"</div>
+                        <div class="mini-message bot">"Let's do it! Showing Ocean View Villas..."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AETHER<span>.</span></div>
+            <p>© 2026 Aether Booking Agent AI. Powered by FastAPI & Gemini.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Chat Widget Script -->
+    <script src="widget.js"></script>
+    <!-- Main page javascript -->
+    <script src="index.js"></script>
+</body>
+</html>

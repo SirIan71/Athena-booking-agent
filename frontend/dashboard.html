@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER - Concierge Hub & Stay Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">AETHER<span>.</span> Hub</a>
+            <div class="nav-links">
+                <a href="/"><i class="fa-solid fa-hotel"></i> Guest Site</a>
+                <a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Operations</a>
+            </div>
+            <div class="user-badge">
+                <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                <span>Concierge Admin</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Body -->
+    <div class="dashboard-wrapper">
+        
+        <!-- Left Side: Stats & Handoff Queue -->
+        <div class="sidebar-panel">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div>
+                        <span class="stat-label">Total Bookings</span>
+                        <h3 id="stat-total-bookings">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card urgent" id="queue-indicator-card">
+                    <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <span class="stat-label">Handoff Queue</span>
+                        <h3 id="stat-handoff-count">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Handoff Session Queue List -->
+            <div class="list-section">
+                <h3><i class="fa-solid fa-bell"></i> Live Support Queue</h3>
+                <p class="section-desc">Sessions awaiting human takeover (complex query flagged by AI)</p>
+                <div class="queue-list" id="queue-container">
+                    <!-- Loaded dynamically -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-check-circle" style="color: #10b981;"></i>
+                        <p>All quiet. AI is handling all guest sessions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Sessions List -->
+            <div class="list-section" style="margin-top: 24px;">
+                <h3><i class="fa-solid fa-comments"></i> Active Chat Sessions</h3>
+                <p class="section-desc">All current sessions monitored by AI</p>
+                <div class="queue-list" id="all-sessions-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Interaction Workspace -->
+        <div class="workspace-panel">
+            <!-- Empty state when no chat selected -->
+            <div class="workspace-empty" id="workspace-empty-view">
+                <i class="fa-solid fa-solar-panel"></i>
+                <h2>Operations Workspace</h2>
+                <p>Select an active session from the queue or lists on the left to review chat transcripts, execute real-time upgrades/cancellations, or talk to the guest.</p>
+                
+                <!-- Room Inventory Summary Table -->
+                <div class="inventory-card" style="margin-top: 40px; width: 100%; text-align: left;">
+                    <h3><i class="fa-solid fa-warehouse"></i> Room Inventory status</h3>
+                    <table class="inventory-table" id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Hotel</th>
+                                <th>Room Type</th>
+                                <th>Price</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Live Workspace (Handoff pane) -->
+            <div class="workspace-active" id="workspace-active-view" style="display: none;">
+                
+                <!-- Chat Window -->
+                <div class="chat-workspace">
+                    <div class="chat-workspace-header">
+                        <div class="guest-details">
+                            <span class="avatar-large" id="active-avatar"><i class="fa-solid fa-user"></i></span>
+                            <div>
+                                <h3 id="active-session-title">Guest Session</h3>
+                                <span id="active-session-meta">ID: sess-12345</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-resolve" onclick="resolveActiveSession()"><i class="fa-solid fa-check-double"></i> Handback to AI Bot</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-workspace-messages" id="active-messages-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <div class="chat-workspace-footer">
+                        <input type="text" id="active-reply-input" placeholder="Type response to guest as Human representative...">
+                        <button class="btn-send-reply" onclick="sendHumanReply()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                    </div>
+                </div>
+
+                <!-- Booking / Options Workcard -->
+                <div class="work-options-panel">
+                    <div class="work-card">
+                        <h3><i class="fa-solid fa-circle-info"></i> Session & Booking Info</h3>
+                        
+                        <div class="info-field">
+                            <label>Handoff Reason</label>
+                            <div class="reason-tag" id="active-handoff-reason">N/A</div>
+                        </div>
+
+                        <div id="associated-booking-box" style="display: none;">
+                            <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+                            <h4 style="color: var(--accent); margin-bottom: 12px; text-transform: uppercase; font-size: 12px; letter-spacing: 1px;">Linked Booking</h4>
+                            
+                            <div class="booking-data-row">
+                                <span>Guest Name:</span>
+                                <strong id="lbl-bk-name">John</strong>
+                            </div>
+                            <div class="booking-data-row">
+                                <span>Hotel:</span>
+                                <strong id="lbl-bk-hotel">Hotel</strong>
+                            </div>
+                            <div class="booking-data-row">
+                                <span>Room Category:</span>
+                                <strong id="lbl-bk-room">Room</strong>
+                            </div>
+                            <div class="booking-data-row">
+                                <span>Price Paid:</span>
+                                <strong id="lbl-bk-price">$0.00</strong>
+                            </div>
+                            <div class="booking-data-row">
+                                <span>Dates:</span>
+                                <strong id="lbl-bk-dates">Dates</strong>
+                            </div>
+                            <div class="booking-data-row">
+                                <span>Status:</span>
+                                <span class="status-badge" id="lbl-bk-status">Active</span>
+                            </div>
+                            
+                            <div class="booking-data-actions" style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px;">
+                                <button class="btn-action-primary" id="btn-manual-upgrade" onclick="manualUpgrade()"><i class="fa-solid fa-circle-arrow-up"></i> Execute Room Upgrade</button>
+                                <button class="btn-action-danger" id="btn-manual-cancel" onclick="manualCancel()"><i class="fa-solid fa-ban"></i> Cancel Booking</button>
+                            </div>
+                        </div>
+
+                        <div id="no-booking-box" class="alert-info-box" style="margin-top: 20px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <p>No active booking confirmed in this session yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dashboard Controller JS -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
